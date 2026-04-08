@@ -1,0 +1,121 @@
+/* ==========================================================
+   Bible Study Graph — Parchment & Ink (Light Theme Variant)
+
+   An alternative light-mode aesthetic inspired by
+   aged parchment, calligraphy, and medieval manuscripts.
+   Enable this snippet for light mode use.
+   ========================================================== */
+
+/* Only apply in light mode */
+.theme-light {
+
+  /* Warm parchment background */
+  --background-primary: #f8f4ec;
+  --background-primary-alt: #f2ece0;
+  --background-secondary: #ede5d5;
+  --background-secondary-alt: #e8dfc9;
+
+  /* Rich ink text */
+  --text-normal: #2c2419;
+  --text-muted: #6b5d4d;
+  --text-faint: #998a76;
+
+  /* Manuscript accent — deep burgundy */
+  --interactive-accent: #8b2f3a;
+  --interactive-accent-hover: #a33d4a;
+  --text-on-accent: #f8f4ec;
+
+  /* Gold accents for links */
+  --bible-accent: #8b2f3a;
+  --bible-accent-dim: rgba(139, 47, 58, 0.08);
+  --bible-gold: #996515;
+  --bible-gold-dim: rgba(153, 101, 21, 0.06);
+  --bible-verse-bg: rgba(139, 47, 58, 0.04);
+  --bible-verse-border: #8b2f3a;
+}
+
+/* Graph in light mode — warm cream background */
+.theme-light .graph-view.color-fill {
+  color: #f5f0e5;
+}
+
+.theme-light .graph-view.color-line {
+  color: rgba(80, 60, 40, 0.07);
+}
+
+.theme-light .graph-view.color-line-highlight {
+  color: rgba(139, 47, 58, 0.5);
+}
+
+.theme-light .graph-view.color-text {
+  color: rgba(44, 36, 25, 0.8);
+}
+
+/* Wikilinks in parchment mode — deep ink with gold hover */
+.theme-light .internal-link {
+  color: #8b2f3a !important;
+  border-bottom: 1px dotted rgba(139, 47, 58, 0.3);
+}
+
+.theme-light .internal-link:hover {
+  color: #996515 !important;
+  border-bottom: 1px solid #996515;
+}
+
+/* Blockquotes — subtle parchment inset */
+.theme-light blockquote {
+  background-color: rgba(139, 47, 58, 0.03);
+  border-left-color: #8b2f3a;
+}
+
+.theme-light blockquote strong {
+  color: #8b2f3a;
+}
+
+/* Headings — manuscript ink */
+.theme-light .markdown-rendered h1 {
+  border-bottom-color: #8b2f3a;
+  color: #2c2419;
+}
+
+.theme-light .markdown-rendered h3 {
+  color: #8b2f3a;
+}
+
+/* HR — warm gradient */
+.theme-light .markdown-rendered hr {
+  background: linear-gradient(
+    to right,
+    transparent,
+    #8b2f3a,
+    #996515,
+    #8b2f3a,
+    transparent
+  );
+}
+
+/* Tags — parchment styling */
+.theme-light .tag {
+  background-color: rgba(139, 47, 58, 0.08);
+  color: #8b2f3a;
+  border-color: rgba(139, 47, 58, 0.15);
+}
+
+/* Tables — warm alternation */
+.theme-light .markdown-rendered th {
+  background-color: rgba(139, 47, 58, 0.06);
+  border-bottom-color: #8b2f3a;
+}
+
+.theme-light .markdown-rendered tbody tr:nth-child(even) {
+  background-color: rgba(139, 47, 58, 0.02);
+}
+
+.theme-light .markdown-rendered tbody tr:hover {
+  background-color: rgba(153, 101, 21, 0.06);
+}
+
+/* Scrollbar — warm tones */
+.theme-light ::-webkit-scrollbar-thumb {
+  background-color: #8b2f3a;
+}

@@ -1,0 +1,357 @@
+/* ==========================================================
+   Bible Study Graph — Illuminated Manuscript Theme
+
+   A carefully curated visual experience inspired by
+   medieval illuminated manuscripts and cathedral glass.
+   ========================================================== */
+
+
+/* ─────────────────────────────────────────────
+   GRAPH VIEW — The Heart of the Vault
+   ───────────────────────────────────────────── */
+
+/* Deep cathedral background — makes colored nodes pop */
+.graph-view.color-fill {
+  color: #080b14;
+}
+
+/* Edges: gossamer threads connecting Scripture */
+.graph-view.color-line {
+  color: rgba(140, 160, 200, 0.08);
+}
+
+/* Highlighted edges glow when you hover a node */
+.graph-view.color-line-highlight {
+  color: rgba(200, 210, 240, 0.6);
+}
+
+/* Node label text — clean, readable */
+.graph-view.color-text {
+  color: rgba(210, 215, 230, 0.85);
+}
+
+/* Focused node circle — soft bloom glow */
+.graph-view.color-fill-highlight {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Circle styling for focused/hovered nodes */
+.graph-view .node.is-focused > .node-circle,
+.graph-view .node:hover > .node-circle {
+  filter: drop-shadow(0 0 6px currentColor)
+          drop-shadow(0 0 14px currentColor);
+  transition: filter 0.3s ease;
+}
+
+/* Unfocused nodes dim gracefully when something is selected */
+.graph-view .node:not(.is-focused) > .node-circle {
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+/* Links: thin, ethereal connections */
+.graph-view .links {
+  stroke-linecap: round;
+}
+
+/* Focused links brighten */
+.graph-view .link.is-focused {
+  stroke-opacity: 0.7;
+  transition: stroke-opacity 0.3s ease;
+}
+
+/* Resting links are whisper-thin */
+.graph-view .link:not(.is-focused) {
+  stroke-opacity: 0.06;
+}
+
+/* ─────────────────────────────────────────────
+   NOTE CONTENT — Parchment & Ink
+   ───────────────────────────────────────────── */
+
+/* Custom properties for the theme */
+.theme-dark {
+  --bible-accent: #b48ead;
+  --bible-accent-dim: rgba(180, 142, 173, 0.15);
+  --bible-gold: #ebcb8b;
+  --bible-gold-dim: rgba(235, 203, 139, 0.12);
+  --bible-verse-bg: rgba(76, 86, 106, 0.15);
+  --bible-verse-border: #81a1c1;
+}
+
+.theme-light {
+  --bible-accent: #8b5e83;
+  --bible-accent-dim: rgba(139, 94, 131, 0.08);
+  --bible-gold: #a67c2e;
+  --bible-gold-dim: rgba(166, 124, 46, 0.06);
+  --bible-verse-bg: rgba(236, 239, 244, 0.8);
+  --bible-verse-border: #5e81ac;
+}
+
+/* Blockquotes — styled as Scripture quotation boxes */
+blockquote {
+  border-left: 3px solid var(--bible-verse-border);
+  background-color: var(--bible-verse-bg);
+  padding: 14px 20px;
+  border-radius: 0 6px 6px 0;
+  margin: 20px 0;
+  font-style: italic;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* Nested blockquotes — key verse emphasis */
+blockquote blockquote {
+  border-left-color: var(--bible-gold);
+  background-color: var(--bible-gold-dim);
+}
+
+/* Bold inside blockquotes — verse references */
+blockquote strong {
+  color: var(--bible-verse-border);
+  font-style: normal;
+}
+
+/* Tags — refined pill styling */
+.tag {
+  background-color: var(--bible-accent-dim);
+  color: var(--bible-accent);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(180, 142, 173, 0.2);
+}
+
+.tag:hover {
+  background-color: var(--bible-accent);
+  color: var(--text-on-accent);
+}
+
+/* Internal links — wikilinks styled as golden threads */
+.internal-link {
+  color: var(--bible-gold) !important;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(235, 203, 139, 0.4);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.internal-link:hover {
+  border-bottom: 1px solid var(--bible-gold);
+  filter: brightness(1.15);
+}
+
+/* Unresolved links — dimmed */
+.internal-link.is-unresolved {
+  color: var(--text-muted) !important;
+  border-bottom-style: dashed;
+  opacity: 0.6;
+}
+
+/* ─────────────────────────────────────────────
+   HEADINGS — Manuscript Chapter Headers
+   ───────────────────────────────────────────── */
+
+.markdown-rendered h1 {
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--bible-accent);
+  padding-bottom: 10px;
+  margin-bottom: 28px;
+  margin-top: 0;
+}
+
+.markdown-rendered h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-top: 40px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.markdown-rendered h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--bible-accent);
+  margin-top: 28px;
+}
+
+.markdown-rendered h4 {
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.9em;
+}
+
+/* ─────────────────────────────────────────────
+   HORIZONTAL RULES — Decorative Dividers
+   ───────────────────────────────────────────── */
+
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  margin: 40px auto;
+  max-width: 60%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--bible-accent),
+    var(--bible-gold),
+    var(--bible-accent),
+    transparent
+  );
+  opacity: 0.5;
+}
+
+/* ─────────────────────────────────────────────
+   TABLES — Clean Study Reference Tables
+   ───────────────────────────────────────────── */
+
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  font-size: 0.92em;
+}
+
+.markdown-rendered th {
+  background-color: var(--bible-accent-dim);
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--bible-accent);
+}
+
+.markdown-rendered td,
+.markdown-rendered th {
+  padding: 10px 14px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--background-secondary-alt);
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: var(--bible-gold-dim);
+}
+
+/* ─────────────────────────────────────────────
+   LISTS — Readable Outlines
+   ───────────────────────────────────────────── */
+
+.markdown-rendered ol {
+  padding-left: 1.5em;
+}
+
+.markdown-rendered ol > li {
+  margin-bottom: 6px;
+  line-height: 1.65;
+}
+
+.markdown-rendered ul > li {
+  margin-bottom: 4px;
+  line-height: 1.65;
+}
+
+/* ─────────────────────────────────────────────
+   FRONTMATTER — Metadata Badge
+   ───────────────────────────────────────────── */
+
+.frontmatter-container {
+  border-radius: 8px;
+  margin-bottom: 28px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.frontmatter-container .frontmatter-container-header {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER — "Part of the Master Index" link
+   ───────────────────────────────────────────── */
+
+.markdown-rendered > p:last-child > em:only-child {
+  display: block;
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--background-modifier-border);
+  opacity: 0.6;
+  font-size: 0.88em;
+}
+
+/* ─────────────────────────────────────────────
+   CODE BLOCKS — For Reading Plans & Outlines
+   ───────────────────────────────────────────── */
+
+.markdown-rendered code {
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.markdown-rendered pre {
+  border-radius: 8px;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────────
+   LOCAL GRAPH — Sidebar Panel
+   ───────────────────────────────────────────── */
+
+.sidebar-graph .graph-view .node-text {
+  font-size: 0.7em;
+}
+
+.sidebar-graph .graph-view.color-fill {
+  color: var(--background-primary);
+}
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR — Minimal & Clean
+   ───────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--bible-accent);
+  border-radius: 3px;
+  opacity: 0.4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.7;
+}
+
+/* ─────────────────────────────────────────────
+   EMBEDS — Transcluded Content
+   ───────────────────────────────────────────── */
+
+.markdown-embed {
+  border-left: 2px solid var(--bible-gold);
+  border-radius: 0 8px 8px 0;
+  padding: 8px 16px;
+}
+
+/* ─────────────────────────────────────────────
+   SEARCH RESULTS — Highlight Matches
+   ───────────────────────────────────────────── */
+
+.search-result-file-matched-text {
+  color: var(--bible-gold);
+}

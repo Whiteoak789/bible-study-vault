@@ -1,0 +1,8 @@
+{
+  "baseFontSize": 16,
+  "enabledCssSnippets": [
+    "bible-graph",
+    "bible-parchment"
+  ],
+  "theme": "obsidian"
+}
